@@ -1354,3 +1354,35 @@ p { margin: 0 0 1.1em; }
 .product .specs--tight li { padding: 5px 11px 5px 8px; font-size: 0.75rem; }
 .product .specs--tight b { font-size: 0.82rem; }
 .product__actions .btn { padding: 12px 22px; font-size: 0.85rem; }
+
+/* ---------- single featured project ---------- */
+.project { position: relative; }
+.project__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  text-indent: -9999px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.project__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.project__body .btn { position: relative; z-index: 3; }
+
+.project--feature {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
+  max-width: 980px;
+  margin-inline: auto;
+}
+.project--feature .project__cover { aspect-ratio: auto; min-height: 340px; padding: 30px; }
+.project--feature .project__cover b { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.project--feature .project__body { padding: clamp(26px, 3vw, 38px); display: flex; flex-direction: column; }
+.project--feature .project__body p { font-size: 0.95rem; }
+.project--feature .ticks { margin-bottom: 26px; }
+.project--feature .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 860px) {
+  .project--feature { grid-template-columns: 1fr; }
+  .project--feature .project__cover { min-height: 260px; }
+}
