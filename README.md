@@ -12,7 +12,10 @@ Static HTML/CSS/JS. No build step, no dependencies.
 | `index.html` | Home — hero, niche marquee, "hiding inside your content", niches, 5-step process, free playbook banner |
 | `about.html` | About Us — why we exist, values, studio team, the deal |
 | `services.html` | Services — product types, build process, launch support, FAQ |
-| `projects.html` | Our Projects — filterable case-study grid + stats |
+| `projects.html` | Our Projects — one real project: the Cali Crew feature card |
+| `calicrew.html` | Cali Crew — the beginner's calisthenics guide, full product page with checkout |
+| `store.html` | Store — both products, each card opening its own product page |
+| `followers.html` | Followers Don't Pay the Bills — product page with Whop call to action |
 | `playbook.html` | The Creator Product Playbook — free product landing page with the Whop call to action |
 | `blog.html` | Blog — featured post and article grid |
 | `start.html` | Start Your Project — brief form, what happens next, FAQ |
@@ -68,4 +71,28 @@ Deploy by uploading the folder to any static host (GitHub Pages, Netlify, Vercel
 - The header hides on scroll down via `.is-tucked`, deliberately **not** `.is-hidden` — that class is the
   projects filter's `display: none !important`, which killed the transition and caused a scroll-jump loop.
 - Contact address `hello@creatorworks.co` is a placeholder.
-- The Our Projects case studies, its stat row and the blog posts are sample content — swap in real numbers before launch.
+- The blog posts are sample content — swap in real articles before launch.
+- The nine invented Our Projects case studies, the niche filter buttons and the invented stat row were
+  removed. Our Projects now carries one real project. The filter JS in `main.js` is guarded by
+  `if (filters.length)`, so it no-ops with no filter buttons on the page.
+- Niche cards on the home page no longer carry photos; `assets/img/niche-*.webp` are unused but kept.
+
+## Cali Crew — outstanding
+
+The project page `calicrew.html` is live and sells the guide directly, so the website carries the detail
+rather than sending people to a Whop product page first.
+
+- **Checkout:** all three buy buttons (hero, discount banner, closing block) point at
+  `https://whop.com/checkout/plan_PTbo4uhA7SFsS`. Price shown as **€25, one-time**, in `.buy__price`
+  on `calicrew.html` and on the project card in `projects.html`. If Cali Crew change the price or the
+  plan, both files need updating — the site no longer inherits changes from Whop.
+- **TODO — cover art.** The hero cover is a placeholder `.product__art` panel, marked with an HTML
+  comment. The feature card cover in `projects.html` is a typographic `.project__cover`, also marked.
+  Both want the real artwork. If a landscape product banner arrives, crop the mockup out of it the way
+  `followers-stack.webp` and `playbook-stack.webp` were made, so all three products are shot alike.
+- **TODO — in-page images.** Once the shots land, place them through the page body too, not just the
+  hero: the warm-up / roadmap / exercise-library / video cards, and the "How you use it" steps.
+- **TODO — FAQ.** Not written, deliberately: format, equipment needed, roadmap length, exercise count,
+  updates and refunds are all unknown, and guessing would publish wrong claims about a client's product.
+- **TODO — shop link.** The guide includes a discount code for the whole Cali Crew shop, but there is no
+  link to that shop anywhere on the page.
